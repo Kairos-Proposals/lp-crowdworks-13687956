@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案書 ｜ ホームページ制作案件</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0B3D59;
+    --blue-mid:#1C6E8C;
+    --paper:#F4F1E9;
+    --ink:#20242A;
+    --red-stamp:#C4471F;
+    --line:rgba(11,61,89,0.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    letter-spacing:0.02em;
+  }
+  .mono{
+    font-family:'Space Mono', monospace;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ========== HERO ========== */
+  .hero{
+    position:relative;
+    background:
+      linear-gradient(var(--blue-deep), var(--blue-deep)),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 48px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 48px);
+    color:#EFF4F6;
+    padding:110px 0 90px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-40px; right:-40px;
+    width:280px; height:280px;
+    border:2px solid rgba(255,255,255,0.18);
+    border-radius:50%;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-60px; left:-60px;
+    width:220px; height:220px;
+    border:1px dashed rgba(255,255,255,0.22);
+    border-radius:50%;
+  }
+  .tag-proposal{
+    display:inline-block;
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.15em;
+    padding:6px 14px;
+    border:1px solid rgba(255,255,255,0.5);
+    border-radius:2px;
+    margin-bottom:28px;
+    color:#CFE4EC;
+  }
+  .hero h1{
+    font-size:clamp(28px, 4.6vw, 52px);
+    font-weight:900;
+    line-height:1.5;
+    max-width:760px;
+    margin-bottom:22px;
+  }
+  .hero h1 span{
+    color:#F2B75C;
+  }
+  .hero p.lead{
+    max-width:600px;
+    font-size:15px;
+    color:#CFE0E6;
+  }
+  .blueprint-meta{
+    margin-top:50px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:#9FC4D4;
+  }
+  .blueprint-meta div{
+    border-left:2px solid rgba(255,255,255,0.3);
+    padding-left:10px;
+  }
+  .blueprint-meta strong{
+    display:block;
+    color:#EFF4F6;
+    font-size:14px;
+  }
+
+  /* ========== SECTION COMMON ========== */
+  section{
+    padding:90px 0;
+    position:relative;
+  }
+  .section-tag{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--blue-mid);
+    letter-spacing:0.2em;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-tag::before{
+    content:"";
+    width:28px;height:1px;
+    background:var(--blue-mid);
+    display:inline-block;
+  }
+  h2.section-title{
+    font-size:clamp(22px,3vw,34px);
+    font-weight:700;
+    color:var(--blue-deep);
+    margin-bottom:40px;
+  }
+
+  /* ===== 理解セクション ===== */
+  .understand{
+    background:#fff;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:start;
+  }
+  .note-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:30px 28px;
+    position:relative;
+  }
+  .note-card::before{
+    content:"CHECK";
+    position:absolute;
+    top:-14px; right:18px;
+    background:var(--red-stamp);
+    color:#fff;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    padding:4px 10px;
+    letter-spacing:0.1em;
+    transform:rotate(-3deg);
+  }
+  .note-card h3{
+    font-size:17px;
+    margin-bottom:14px;
+    color:var(--blue-deep);
+  }
+  .note-card p{
+    font-size:14.5px;
+    color:#3c434b;
+  }
+  .understand-right p{
+    font-size:15.5px;
+    margin-bottom:18px;
+  }
+  .understand-right strong{
+    color:var(--red-stamp);
+  }
+
+  /* ===== 価値カード ===== */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .value-card{
+    background:#fff;
+    border:1px solid var(--line);
+    padding:32px 26px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 14px 30px rgba(11,61,89,0.12);
+  }
+  .value-num{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    color:var(--blue-mid);
+    margin-bottom:16px;
+  }
+  .value-card h3{
+    font-size:17px;
+    color:var(--blue-deep);
+    margin-bottom:12px;
+  }
+  .value-card p{
+    font-size:14px;
+    color:#454c54;
+  }
+  .value-card .mark{
+    position:absolute;
+    top:20px;right:20px;
+    width:34px;height:34px;
+    border:1.5px solid var(--blue-mid);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    color:var(--blue-mid);
+  }
+
+  /* ===== スケジュール ===== */
+  .schedule{
+    background:var(--blue-deep);
+    color:#EFF4F6;
+  }
+  .schedule .section-tag{color:#9FC4D4;}
+  .schedule .section-tag::before{background:#9FC4D4;}
+  .schedule h2.section-title{color:#fff;}
+  .timeline{
+    position:relative;
+    padding-left:26px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:5px; top:6px; bottom:6px;
+    width:2px;
+    background:rgba(255,255,255,0.25);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:40px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-26px; top:4px;
+    width:12px;height:12px;
+    background:#F2B75C;
+    border-radius:50%;
+    border:2px solid var(--blue-deep);
+    box-shadow:0 0 0 2px #F2B75C;
+  }
+  .tl-item .step-label{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:#F2B75C;
+    margin-bottom:6px;
+    letter-spacing:0.1em;
+  }
+  .tl-item h3{
+    font-size:18px;
+    margin-bottom:8px;
+  }
+  .tl-item p{
+    font-size:14px;
+    color:#C9DDE4;
+    max-width:620px;
+  }
+
+  /* ===== closing ===== */
+  .closing{
+    text-align:center;
+    background:
+      linear-gradient(var(--paper), var(--paper)),
+      repeating-linear-gradient(45deg, rgba(11,61,89,0.04) 0 2px, transparent 2px 14px);
+  }
+  .closing h2{
+    font-size:clamp(22px,3.4vw,32px);
+    color:var(--blue-deep);
+    margin-bottom:18px;
+  }
+  .closing p{
+    max-width:560px;
+    margin:0 auto 36px;
+    font-size:15px;
+    color:#3c434b;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--red-stamp);
+    color:#fff;
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:700;
+    padding:18px 48px;
+    border-radius:2px;
+    text-decoration:none;
+    letter-spacing:0.05em;
+    box-shadow:0 10px 24px rgba(196,71,31,0.3);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{
+    transform:translateY(-3px);
+  }
+  .stamp-box{
+    margin-top:50px;
+    display:inline-flex;
+    gap:18px;
+    align-items:center;
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--blue-mid);
+  }
+  .seal{
+    width:54px;height:54px;
+    border:2px solid var(--red-stamp);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--red-stamp);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    transform:rotate(-8deg);
+  }
+
+  footer{
+    background:var(--blue-deep);
+    color:#9FC4D4;
+    text-align:center;
+    padding:26px 0;
+    font-size:12px;
+    font-family:'Space Mono', monospace;
+  }
+
+  @media (max-width:800px){
+    .understand-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .hero{padding:80px 0 60px;}
+    .value-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+    .blueprint-meta{gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag-proposal mono">PROPOSAL FROM KAIROS / WEB &amp; SYSTEM TEAM</span>
+    <h1>一枚の依頼票を、<br>きちんと施工できる<span>設計図</span>にして<br>お渡しします。</h1>
+    <p class="lead">
+      Kubokenstu様が窓口・要件整理・進行管理を担っていただける体制があるからこそ、
+      私たちKairosは「制作そのもの」に全力を注げます。これは見積依頼ではなく、
+      その座組を一緒に成立させるためのご提案です。
+    </p>
+    <div class="blueprint-meta">
+      <div><strong>案件</strong>ホームページ制作</div>
+      <div><strong>予算レンジ</strong>¥50,000 - ¥100,000</div>
+      <div><strong>体制</strong>窓口：Kubokenstu様 / 制作：Kairos</div>
+      <div><strong>備考</strong>継続案件あり</div>
+    </div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <span class="section-tag">01 / UNDERSTANDING</span>
+    <h2 class="section-title">この募集、実は「制作者」より先に<br>「仕組み」を探していらっしゃると読みました。</h2>
+    <div class="understand-grid">
+      <div class="note-card">
+        <h3>募集文から読み取ったこと</h3>
+        <p>
+          実績URL・得意業種・使用ツール・見積根拠・修正条件・保守可否――
+          7項目もの確認事項が並んでいるのは、過去に「仕様の認識違い」や
+          「追加料金のトラブル」に悩まれた経験があるからではないでしょうか。
+          単に安く早く作れる相手ではなく、<strong>最初から条件を言語化できる相手</strong>を
+          探していらっしゃるとKairosは理解しています。
+        </p>
+      </div>
+      <div class="understand-right">
+        <p>
+          さらに「クライアント情報や素材の取扱いに配慮できる方」「仕様変更は事前相談」
+          という一文からは、Kubokenstu様ご自身がクライアントとの信頼関係を
+          大切にされていることが伝わってきます。
+        </p>
+        <p>
+          であれば私たちの役目は明確です。<br>
+          <strong>Kubokenstu様が安心して次の案件もお任せできる、
+          「裏側の職人」になること。</strong>
+          見積・納期・修正範囲は曖昧にせず、最初の書面で明記します。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <span class="section-tag">02 / WHAT WE BRING</span>
+    <h2 class="section-title">Kairosがこの座組に持ち込める価値</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="mark">01</span>
+        <div class="value-num">VALUE 01</div>
+        <h3>要件を「設計図」に翻訳</h3>
+        <p>「トップ＋下層◯ページ」のような曖昧な依頼票を、ページ構成図・機能一覧・納品物リストまで分解してご提示。Kubokenstu様がクライアントへそのまま説明できる形にします。</p>
+      </div>
+      <div class="value-card">
+        <span class="mark">02</span>
+        <div class="value-num">VALUE 02</div>
+        <h3>WordPress／ノーコード両対応</h3>
+        <p>運用頻度・更新担当者のITリテラシーに応じて、WordPress・STUDIO等のノーコードツールを使い分け。「作って終わり」にしない構築を標準にしています。</p>
+      </div>
+      <div class="value-card">
+        <span class="mark">03</span>
+        <div class="value-num">VALUE 03</div>
+        <h3>見積の内訳を開示</h3>
+        <p>基本料金に含まれる作業範囲・修正回数（初回2回まで標準対応）・追加料金の条件を最初に文書化。Kubokenstu様がクライアントへ説明する際に迷わない資料をセットでお渡しします。</p>
+      </div>
+      <div class="value-card">
+        <span class="mark">04</span>
+        <div class="value-num">VALUE 04</div>
+        <h3>窓口を一本化できる体制</h3>
+        <p>制作中のやり取りはすべてKubokenstu様経由で完結。クライアント素材・情報は非開示契約の範囲内で厳重に管理し、横流しや直接接触は一切行いません。</p>
+      </div>
+      <div class="value-card">
+        <span class="mark">05</span>
+        <div class="value-num">VALUE 05</div>
+        <h3>公開後も伴走</h3>
+        <p>納品で終わらせず、保守・軽微な更新・障害対応の月額プランもご用意。「継続あり」の案件特性に合わせ、長期パートナーとしてお付き合いできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule">
+  <div class="wrap">
+    <span class="section-tag">03 / PROCESS</span>
+    <h2 class="section-title">着工から引き渡しまでの工程</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="step-label">STEP 01 ｜ 測量</div>
+        <h3>ヒアリング・要件整理</h3>
+        <p>Kubokenstu様経由でクライアントの目的・ページ構成・素材有無を確認。見積と納期の目安をご提示します（目安：1〜2営業日）。</p>
+      </div>
+      <div class="tl-item">
+        <div class="step-label">STEP 02 ｜ 設計</div>
+        <h3>構成案・デザインラフ</h3>
+        <p>ワイヤーフレームと配色方針を提示し、ご確認いただいてから本制作へ着手します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="step-label">STEP 03 ｜ 施工</div>
+        <h3>コーディング・CMS構築</h3>
+        <p>WordPress／ノーコードいずれかで実装。モバイル表示・表示速度の確認までを基本料金に含みます。</p>
+      </div>
+      <div class="tl-item">
+        <div class="step-label">STEP 04 ｜ 上棟</div>
+        <h3>レビュー・修正</h3>
+        <p>基本2回までの修正対応を標準としています。それ以降の追加修正は事前に金額提示の上で対応します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="step-label">STEP 05 ｜ 竣工</div>
+        <h3>公開・検収・引き渡し</h3>
+        <p>公開後の保守・更新対応の可否は案件ごとにご提案。継続のご依頼にもすぐ対応できる体制を維持します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>まずは1案件、<br>一緒に図面を引かせてください。</h2>
+    <p>
+      実績URL・得意業種・対応ツール・見積と納期の目安・作業範囲・修正条件・保守可否――
+      ご指定いただいた7項目は、応募メッセージにて個別にご回答いたします。
+      小さな案件から、長くお付き合いできる制作パートナーとして評価いただければ幸いです。
+    </p>
+    <a href="#" class="cta-btn">応募メッセージを確認する</a>
+    <div class="stamp-box">
+      <div class="seal">確認<br>済</div>
+      <div>KAIROS — WEB &amp; SYSTEM DEVELOPMENT TEAM</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  KAIROS PROPOSAL DOCUMENT — FOR KUBOKENSTU / HOMEPAGE PRODUCTION PROJECT
+</footer>
+
+</body>
+</html>
